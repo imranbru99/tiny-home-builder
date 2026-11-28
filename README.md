@@ -1,53 +1,89 @@
-# Nestline Tiny Homes — Tiny Home Builder Website + ERP + AI
+# Nestline Tiny Homes
 
-Production-ready Laravel 13 + Filament 3 platform for **Nestline Tiny Homes**, an Austin–Hill Country tiny home builder. Includes a public marketing site, full ERP admin, AI chatbot/generators, and a seeded knowledge base.
+Full-stack business platform for a tiny home builder company — public website, Filament admin ERP, knowledge base, and AI assistants in one Laravel app.
 
-## ✨ Features
-- 🏡 Public landing site with hero, services, about, dashboard preview, and contact
-- 🛠️ Service detail pages for towables, park models, ADUs, custom interiors, and off-grid packages
-- 📚 Blog / knowledge base with seeded Hill Country tiny-living content
-- 💬 Floating WhatsApp button + public AI chatbot (FAQ demo mode or live API)
-- 🧾 Filament ERP: customers, build projects, inventory, invoices, payments, appointments
-- 👥 Roles: Admin, Manager, Staff (Spatie Permission + role column)
-- 📊 Reports dashboard with stats widgets and charts
-- ⚙️ Company settings page + AI content / automation / troubleshooting assistants
-- 🌱 Realistic demo seeders for Texas SME operations
+## Features
 
-## 🧰 Tech Stack
-- Laravel 13
-- Filament 3
-- Livewire + Alpine.js + Tailwind CSS
-- MySQL or SQLite (demo)
-- OpenAI / Gemini config keys (optional; graceful FAQ fallback)
+### Public website
+- Marketing home with hero, services, about, and contact
+- Dedicated service pages for the tiny home builder offer set
+- Blog / journal with seeded posts
+- Knowledge base (common issues, guides, admin notes, troubleshooting)
+- Contact form that saves leads to the database
+- Floating WhatsApp button
+- Public AI chatbot (FAQ-trained; live API when keys are set)
 
-## 🚀 Installation
+### Admin ERP (`/admin`)
+- Customers / clients
+- Jobs / projects / orders
+- Inventory & products
+- Invoices & payments
+- Appointments / scheduling
+- Roles: Admin, Manager, Staff (Spatie Permission)
+- Reports dashboard with stats and charts
+- Company settings
+- AI Studio: content drafts, automation ideas, troubleshooting help
+- Seeded demo data for a complete walkthrough
+
+### AI
+- Public chatbot widget
+- Admin content generator
+- Automation suggestions panel
+- Troubleshooting assistant
+- OpenAI or Gemini via HTTP — FAQ demo mode when keys are empty
+
+## Technology
+
+| Layer | Stack |
+|-------|--------|
+| Backend | Laravel 13, PHP 8.3+ |
+| Admin | Filament 3 |
+| UI | Livewire, Alpine.js, Tailwind CSS |
+| Auth / roles | Spatie Laravel Permission |
+| Database | MySQL or SQLite (local demo) |
+| AI | OpenAI / Gemini REST (`App\Services\AiService`) |
+| Tooling | Composer, Vite, Artisan |
+
+## Getting started
+
 ```bash
+git clone https://github.com/imranbru99/tiny-home-builder.git
+cd tiny-home-builder
 composer install
 cp .env.example .env
 php artisan key:generate
-touch database/database.sqlite   # if using SQLite
+# SQLite demo: create database/database.sqlite if needed
 php artisan migrate --seed
-npm install && npm run build
 php artisan serve
 ```
 
-Admin panel: `http://localhost:8000/admin`  
-Public site: `http://localhost:8000`
+| Surface | URL |
+|---------|-----|
+| Public site | http://localhost:8000 |
+| Admin | http://localhost:8000/admin |
 
 **Demo login:** `admin@example.com` / `password`
 
-## 🖼️ Screenshots / Visual Dashboard
+Optional in `.env`:
+
+```
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-4o-mini
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-1.5-flash
+```
+
+## Screenshots
+
 ![Nestline tiny home exterior](https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1200&q=80)
 
 ![Tiny home wood interior](https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1200&q=80)
 
 ![Compact dwelling craftsmanship](https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=1200&q=80)
 
-## 🌐 Live Demo
-Placeholder — deploy to your preferred host (Forge, Vapor, shared PHP) and link here.
+## Live demo
 
-## 🔍 SEO-optimized repo description suggestion
-`Nestline Tiny Homes — Laravel 13 + Filament 3 tiny home builder website, ERP, AI chatbot, and knowledge base for Austin–Hill Country SMEs.`
+Deploy to Forge, Vapor, or any PHP 8.3+ host, then replace this section with your public URL.
 
 ---
 
